@@ -1,0 +1,21 @@
+{
+  "_comment": "Add this to: ~/Library/Application Support/Claude/claude_desktop_config.json",
+  "_instructions": [
+    "1. Copy the 'alpaca' block into your claude_desktop_config.json mcpServers section",
+    "2. Replace YOUR_PAPER_KEY and YOUR_PAPER_SECRET with your Alpaca paper trading keys",
+    "3. Get keys from: https://app.alpaca.markets/paper-trading/overview",
+    "4. Restart Claude Desktop",
+    "5. You can then say: 'Show my portfolio', 'Buy 10 shares of CCJ', 'What's the price of PWR?'"
+  ],
+  "mcpServers": {
+    "alpaca": {
+      "command": "uvx",
+      "args": ["alpaca-mcp-server"],
+      "env": {
+        "ALPACA_API_KEY": "YOUR_PAPER_KEY",
+        "ALPACA_SECRET_KEY": "YOUR_PAPER_SECRET",
+        "ALPACA_PAPER_TRADE": "true"
+      }
+    }
+  }
+}
